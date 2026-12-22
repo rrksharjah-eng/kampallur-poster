@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gold Purity Calculator · സ്വർണ്ണ ശുദ്ധി കാൽക്കുലേറ്റർ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root {
+        --x-brown: #241a0b;
+        --x-gold: #f5d06f;
+        --x-gold-soft: light-dark(#fbefcc, #3a2e14);
+        --x-gold-line: light-dark(#e6c770, #6b5522);
+        --x-card: light-dark(#fffdf7, #1f1b14);
+        --x-ml: "Noto Sans Malayalam", "Manjari", "Kartika", var(--sans);
+      }
+      body { background: light-dark(#f6f1e4, #15120c); }
+      .x-app {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 14px 14px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-family: var(--x-ml);
+      }
+      .x-ml { font-family: var(--x-ml); display: block; }
+      .x-en {
+        display: block;
+        font: var(--type-tag);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+      .x-title h1 { font: var(--weight-bold) 21px/1.35 var(--x-ml); }
+      .x-title .x-en { margin-top: 2px; }
+
+      .x-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 4px;
+        background: var(--x-card);
+        border: 1px solid var(--stroke-primary);
+        border-radius: var(--r-m);
+      }
+      .x-tab {
+        min-height: var(--tap);
+        padding: 8px 6px;
+        border: 0;
+        border-radius: var(--r-s);
+        background: transparent;
+        color: var(--text-primary);
+        cursor: pointer;
+        text-align: center;
+        font: var(--weight-medium) var(--size-small)/1.35 var(--x-ml);
+        transition: background var(--dur-quick) var(--ease-out);
+      }
+      .x-tab[aria-selected="true"] { background: var(--x-brown); color: var(--x-gold); }
+      .x-tab[aria-selected="true"] .x-en { color: var(--x-gold); opacity: 0.8; }
+
+      .x-result {
+        background: var(--x-brown);
+        color: #f5f0e2;
+        border-radius: var(--r-l);
+        padding: 16px 18px 18px;
+      }
+      .x-result .x-label { font: var(--weight-medium) var(--size-small)/1.35 var(--x-ml); color: #e9dcb8; }
+      .x-big {
+        margin: 6px 0 4px;
+        font: var(--weight-bold) 48px/1.05 var(--sans);
+        color: var(--x-gold);
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      .x-big small { font-size: 22px; font-weight: var(--weight-medium); margin-left: 4px; }
+      .x-formula { font: var(--weight-regular) var(--size-body)/1.4 var(--sans); color: #f5f0e2; font-variant-numeric: tabular-nums; }
+      .x-extra { margin-top: 6px; font: var(--weight-regular) var(--size-small)/1.4 var(--x-ml); color: #e9dcb8; }
+      .x-extra b { color: var(--x-gold); font-family: var(--sans); }
+
+      .x-card {
+        background: var(--x-card);
+        border: 1px solid var(--stroke-primary);
+        border-radius: var(--r-l);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .x-field-label { font: var(--weight-medium) var(--size-small)/1.35 var(--x-ml); margin-bottom: 6px; }
+      .x-field-label .x-en { display: inline; margin-left: 4px; }
+      .x-input-wrap {
+        display: flex;
+        align-items: center;
+        border: 1.5px solid var(--x-gold-line);
+        border-radius: var(--r-m);
+        background: var(--fill-primary-on);
+        padding: 0 14px;
+      }
+      .x-input-wrap:focus-within { border-color: var(--x-brown); box-shadow: 0 0 0 3px var(--x-gold-soft); }
+      .x-input-wrap input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--text-primary);
+        font: var(--weight-bold) 30px/1 var(--sans);
+        padding: 12px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .x-input-wrap.x-small input { font-size: 20px; padding: 10px 0; }
+      .x-input-wrap span { font: var(--weight-medium) 18px/1 var(--sans); color: var(--text-secondary); }
+      .x-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+      .x-chip {
+        min-height: 52px;
+        border: 1px solid var(--x-gold-line);
+        border-radius: var(--r-s);
+        background: var(--x-gold-soft);
+        color: var(--text-primary);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        font: var(--weight-bold) var(--size-body)/1.2 var(--sans);
+        font-variant-numeric: tabular-nums;
+      }
+      .x-chip small { font: var(--type-caption); color: var(--text-secondary); }
+      .x-chip[aria-pressed="true"] { background: var(--x-brown); border-color: var(--x-brown); color: var(--x-gold); }
+      .x-chip[aria-pressed="true"] small { color: var(--x-gold); opacity: 0.85; }
+      .x-help { margin-top: 8px; font: var(--weight-regular) var(--size-caption)/1.45 var(--x-ml); color: var(--text-secondary); }
+
+      .x-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .x-btn {
+        min-height: 56px;
+        padding: 8px 10px;
+        border-radius: var(--r-m);
+        border: 1px solid var(--stroke-primary);
+        background: var(--x-card);
+        color: var(--text-primary);
+        cursor: pointer;
+        font: var(--weight-bold) var(--size-small)/1.35 var(--x-ml);
+      }
+      .x-btn--gold { background: var(--x-gold); border-color: #d9b04a; color: var(--x-brown); }
+      .x-btn--gold .x-en { color: var(--x-brown); opacity: 0.75; }
+      .x-btn:active { transform: scale(0.98); }
+      .x-app, .x-app > *, .x-card > * { min-width: 0; max-width: 100%; }
+      .x-tabs, .x-buttons { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .x-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .x-tab, .x-btn, .x-chip { min-width: 0; overflow-wrap: anywhere; }
+      .x-input-wrap input { width: 100%; }
+      .x-help, .x-foot, .x-formula, .x-extra, .x-title h1 { overflow-wrap: anywhere; }
+      .x-foot { text-align: center; font: var(--weight-regular) var(--size-small)/1.45 var(--x-ml); color: var(--text-secondary); padding-top: 4px; }
+      .x-credit { text-align: center; font: var(--type-caption); color: var(--text-secondary); margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <main class="x-app">
+        <header class="x-title">
+          <h1>സ്വർണ്ണ ശുദ്ധി കാൽക്കുലേറ്റർ</h1>
+          <span class="x-en">Gold Purity Calculator</span>
+        </header>
+
+        <div class="x-tabs" role="tablist" aria-label="Mode">
+          <button class="x-tab" role="tab" id="tab-give" aria-selected="true" data-mode="give">
+            <span class="x-ml">കൊടുക്കേണ്ട തൂക്കം</span><span class="x-en">Weight to give</span>
+          </button>
+          <button class="x-tab" role="tab" id="tab-pure" aria-selected="false" data-mode="pure">
+            <span class="x-ml">ശുദ്ധ സ്വർണ്ണം</span><span class="x-en">Pure content</span>
+          </button>
+        </div>
+
+        <section class="x-result" aria-live="polite">
+          <p class="x-label" id="res-label">കൊടുക്കേണ്ട തൂക്കം / WEIGHT TO GIVE</p>
+          <p class="x-big"><span id="res-num">92.509</span><small>g</small></p>
+          <p class="x-formula" id="res-formula">92.046 ÷ 0.995 = 92.509 g</p>
+          <p class="x-extra" id="res-extra">അധികം കൊടുക്കുന്നത് (extra): <b>0.463 g</b></p>
+        </section>
+
+        <section class="x-card">
+          <div>
+            <label class="x-field-label" for="weight" id="weight-label"
+              >ശുദ്ധ സ്വർണ്ണത്തിന്റെ തൂക്കം <span class="x-en">Pure weight</span></label
+            >
+            <div class="x-input-wrap">
+              <input id="weight" type="text" inputmode="decimal" autocomplete="off" value="92.046" />
+              <span>g</span>
+            </div>
+          </div>
+          <div>
+            <p class="x-field-label">ശുദ്ധി <span class="x-en">Purity</span></p>
+            <div class="x-chips" id="chips">
+              <button class="x-chip" data-p="0.999" aria-pressed="false">0.999<small>999</small></button>
+              <button class="x-chip" data-p="0.995" aria-pressed="true">0.995<small>995</small></button>
+              <button class="x-chip" data-p="0.926" aria-pressed="false">0.926<small>926</small></button>
+              <button class="x-chip" data-p="0.920" aria-pressed="false">0.920<small>920</small></button>
+              <button class="x-chip" data-p="0.916" aria-pressed="false">0.916<small>22K</small></button>
+              <button class="x-chip" data-p="0.875" aria-pressed="false">0.875<small>21K</small></button>
+              <button class="x-chip" data-p="0.750" aria-pressed="false">0.750<small>18K</small></button>
+            </div>
+            <div class="x-input-wrap x-small">
+              <input id="purity" type="text" inputmode="decimal" autocomplete="off" value="0.995" aria-label="Custom purity" />
+            </div>
+            <p class="x-help">
+              വേറെ ശുദ്ധിയാണെങ്കിൽ ഇവിടെ ടൈപ്പ് ചെയ്യൂ — 0.995 എന്നോ 995 എന്നോ ആകാം.<br />
+              <span lang="en">Custom purity: type 0.995 or just 995.</span>
+            </p>
+          </div>
+        </section>
+
+        <div class="x-buttons">
+          <button class="x-btn" id="clear"><span class="x-ml">മായ്ക്കുക</span><span class="x-en">Clear</span></button>
+          <button class="x-btn x-btn--gold" id="copy"
+            ><span class="x-ml" id="copy-ml">ഉത്തരം കോപ്പി ചെയ്യുക</span><span class="x-en" id="copy-en">Copy result</span></button
+          >
+        </div>
+
+        <p class="x-foot" id="foot">കൊടുക്കേണ്ട തൂക്കം = ശുദ്ധ തൂക്കം ÷ ശുദ്ധി</p>
+        <p class="x-credit">Designed by Rajeesh Raveendra</p>
+      </main>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var mode = "give";
+        var weightEl = document.getElementById("weight");
+        var purityEl = document.getElementById("purity");
+        var chips = Array.prototype.slice.call(document.querySelectorAll(".x-chip"));
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".x-tab"));
+        var $ = function (id) { return document.getElementById(id); };
+        var last = "";
+
+        function num(s) {
+          s = String(s).trim().replace(",", ".");
+          if (!/^\d*\.?\d+$|^\d+\.$/.test(s)) return NaN;
+          return parseFloat(s);
+        }
+        function getPurity() {
+          var p = num(purityEl.value);
+          if (!(p > 0)) return NaN;
+          if (p > 1) p = p / 1000;
+          if (!(p > 0) || p > 1) return NaN;
+          return p;
+        }
+        function fmtP(p) {
+          var s = String(parseFloat(p.toFixed(4)));
+          var dec = (s.split(".")[1] || "").length;
+          return dec < 3 ? p.toFixed(3) : s;
+        }
+        function syncChips(p) {
+          chips.forEach(function (c) {
+            var on = !isNaN(p) && Math.abs(parseFloat(c.dataset.p) - p) < 1e-9;
+            c.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        function calc() {
+          var w = num(weightEl.value);
+          var p = getPurity();
+          var ok = w >= 0 && p > 0;
+          var r = ok ? (mode === "give" ? w / p : w * p) : 0;
+          var wS = ok ? w.toFixed(3) : "0.000";
+          var pS = isNaN(p) ? "—" : fmtP(p);
+          var rS = r.toFixed(3);
+          var diff = ok ? (mode === "give" ? r - w : w - r) : 0;
+          $("res-num").textContent = rS;
+          var op = mode === "give" ? " ÷ " : " × ";
+          $("res-formula").textContent = wS + op + pS + " = " + rS + " g";
+          var ex = $("res-extra");
+          ex.textContent = mode === "give" ? "അധികം കൊടുക്കുന്നത് (extra): " : "കുറവ് (difference): ";
+          var b = document.createElement("b");
+          b.textContent = Math.abs(diff).toFixed(3) + " g";
+          ex.appendChild(b);
+          last =
+            (mode === "give" ? "Weight to give: " : "Pure content: ") +
+            rS + " g (" + wS + op + pS + ")";
+        }
+        function setMode(m) {
+          mode = m;
+          tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.mode === m ? "true" : "false"); });
+          $("res-label").textContent = m === "give" ? "കൊടുക്കേണ്ട തൂക്കം / WEIGHT TO GIVE" : "ശുദ്ധ സ്വർണ്ണം / PURE CONTENT";
+          var lab = $("weight-label");
+          lab.textContent = m === "give" ? "ശുദ്ധ സ്വർണ്ണത്തിന്റെ തൂക്കം " : "ആഭരണത്തിന്റെ തൂക്കം ";
+          var en = document.createElement("span");
+          en.className = "x-en";
+          en.textContent = m === "give" ? "Pure weight" : "Gross weight";
+          lab.appendChild(en);
+          $("foot").textContent = m === "give" ? "കൊടുക്കേണ്ട തൂക്കം = ശുദ്ധ തൂക്കം ÷ ശുദ്ധി" : "ശുദ്ധ സ്വർണ്ണം = തൂക്കം × ശുദ്ധി";
+          calc();
+        }
+
+        tabs.forEach(function (t) { t.addEventListener("click", function () { setMode(t.dataset.mode); }); });
+        chips.forEach(function (c) {
+          c.addEventListener("click", function () {
+            purityEl.value = c.dataset.p;
+            syncChips(parseFloat(c.dataset.p));
+            calc();
+          });
+        });
+        weightEl.addEventListener("input", calc);
+        purityEl.addEventListener("input", function () { syncChips(getPurity()); calc(); });
+        $("clear").addEventListener("click", function () { weightEl.value = ""; calc(); weightEl.focus(); });
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          return ok;
+        }
+        var timer;
+        function copied() {
+          $("copy-ml").textContent = "കോപ്പി ചെയ്തു ✓";
+          $("copy-en").textContent = "Copied";
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            $("copy-ml").textContent = "ഉത്തരം കോപ്പി ചെയ്യുക";
+            $("copy-en").textContent = "Copy result";
+          }, 1600);
+        }
+        $("copy").addEventListener("click", function () {
+          var text = last;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(copied, function () { if (fallbackCopy(text)) copied(); });
+          } else if (fallbackCopy(text)) {
+            copied();
+          }
+        });
+
+        setMode("give");
+      })();
+    </script>
+  </body>
+</html>
